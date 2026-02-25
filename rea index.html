@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bestie 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #14001f, #2b124c, #3b185f);
+    color: #f8eaff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-content {
+    background: #2b124c;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #ff66cc;
+    max-width: 400px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #ff66cc; }
+    to { box-shadow: 0 0 40px #ff9de2; }
+}
+
+.popup button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff66cc;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.popup button:hover {
+    background: #ff9de2;
+}
+
+/* CONTENT */
+header {
+    padding: 60px 20px 20px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #ffb3ff;
+    text-shadow: 0 0 20px #ff66cc;
+}
+
+.love-note {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    font-size: 1.2em;
+    line-height: 1.9em;
+    background: rgba(255, 182, 255, 0.08);
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+}
+
+.gallery {
+    margin: 60px 20px;
+}
+
+.gallery h2 {
+    color: #ff9de2;
+    margin-bottom: 20px;
+}
+
+.images, .videos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+img {
+    width: 180px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #ff66cc;
+    transition: transform 0.4s;
+}
+
+img:hover {
+    transform: scale(1.07);
+}
+
+video {
+    width: 200px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #c77dff;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 20px;
+    font-size: 1em;
+    color: #d9b3ff;
+}
+
+/* SECRET MESSAGE */
+.secret {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.5s ease;
+    margin: 100px auto;
+    max-width: 700px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255, 105, 180, 0.15);
+    box-shadow: 0 0 30px #ff66cc;
+}
+
+.secret.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Hi Bestie 💜</h2>
+        <p>
+            This was made with love, just for you.
+            
+        </p>
+        <button onclick="startSurprise()">Open My Surprise 🎀</button>
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="surething.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h1>Happy Birthday BOO 💜✨</h1>
+</header>
+
+<section class="love-note">
+    <p>
+        Happy Birthday to my absolute favorite human in the whole world. I honestly don’t know what I would do without you in my life. You are my safe place, my loudest laugh, my calm in chaos, and my partner in every crazy idea. Thank you for loving me the way you do, for supporting me even when I doubt myself. Your heart is so pure, your soul is so beautiful, and your presence makes everything brighter. I’m so proud of the person you are and everything you’re becoming. You deserve a year filled with soft moments, big wins, genuine love, and happiness that feels endless. No matter where life takes us, I’ll always be right here cheering for you, protecting you, and loving you unconditionally. Happy Birthday, my best friend. You mean more to me than words will ever be able to explain. 
+    </p>
+</section>
+
+<section class="gallery">
+    <h2>MY B.O.O.B.E.A.R</h2>
+    <div class="images">
+        <img src="REA.jpeg">
+        <img src="RABE.jpeg">
+        <img src="BOO.jpeg">
+    </div>
+</section>
+
+<section class="gallery">
+
+    <div class="videos">
+        <video controls>
+            <source src="VID1.mp4" type="video/mp4">
+        </video>
+        <video controls>
+            <source src="VID.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
+<!-- SECRET MESSAGE -->
+<div class="secret" id="secretMessage">
+    <h2>Waaaaaaaaaaait… One More Thing 💜</h2>
+    <p>
+        no matter where life takes us,
+        no matter how much time passes,
+        you will always have a piece of my heart.
+        I will always support you, 
+        believe in you, and love you endlessly.
+        You are my best friend 
+        
+        Forever and always, BOO 💕
+    </p>
+</div>
+
+<footer>
+    Made with endless love for you 
+</footer>
+
+<script>
+function startSurprise() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("bgMusic").play();
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+/* Reveal secret on scroll */
+window.addEventListener("scroll", function() {
+    const secret = document.getElementById("secretMessage");
+    const position = secret.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight / 1.2;
+
+    if(position < screenPosition) {
+        secret.classList.add("show");
+    }
+});
+</script>
+
+<!-- FINAL PAGE -->
+<section style="
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #14001f, #2b124c, #3b185f);
+    padding: 60px 20px;
+">
+
+    <h1 style="
+        font-size: 2.8em;
+        color: #ffb3ff;
+        text-shadow: 0 0 20px #ff66cc;
+        margin-bottom: 30px;
+    ">
+        One Last Thing, Reabetsoe 💜
+    </h1>
+
+    <img src="song.jpeg" alt="Reabetsoe Special Memory" style="
+        width: 210px;
+        border-radius: 25px;
+        box-shadow: 0 0 30px #ff66cc;
+        margin-bottom: 30px;
+        transition: transform 0.5s;
+    " onmouseover="this.style.transform='scale(1.05)'" 
+       onmouseout="this.style.transform='scale(1)'">
+
+    <p style="
+        max-width: 600px;
+        font-size: 1.2em;
+        line-height: 1.8em;
+        background: rgba(255, 182, 255, 0.1);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+    ">
+       Ain't my time to shine but this is our faveeeeeee song<p>
+       Sure thing by Miguel
+    </p>
+
+    <button onclick="playFinalSong()" style="
+        margin-top: 25px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        background: #ff66cc;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ff66cc;
+    ">
+        Play Your Song 🎶
+    </button>
+
+    <audio id="finalSong">
+        <source src="WhatsApp Audio 2026-02-26 at 06.40.04.mpeg" type="mpeg">
+    </audio>
+
+</section>
+
+</body>
+</html>
